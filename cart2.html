@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Cart</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            font: size 12px;
+        }
+        
+
+        .cart-container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        .cart-items {
+            margin-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .cart-item img {
+            width: 130px;
+            height: 130px;
+            margin-right: 10px;
+        }
+
+        .item-details {
+            flex-grow: 1;
+        }
+
+        .cart-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007bff;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .remove-btn {
+            background-color: #dc3545;
+        }
+
+        .remove-btn:hover {
+            background-color: #c82333;
+        }
+    </style>
+
+    <div class="cart-container">
+        <h1>Event Cart</h1>
+        <div class="cart-items" id="cart-items">
+            <div class="cart-item" data-event-id="1">
+                <img src="C:\Users\Administrator\Pictures\Screenshots\Screenshot 2024-08-17 194228.png"alt="Event 1">
+                <div class="item-details">
+                    <h2>Wedding Package</h2>
+                    <p>Price Range: ₹25000-35000</p>
+                    <p>Guests: <span class="member-count">250</span></p>
+                    <div class="event-date">
+                        <label for="wedding-date">Date:</label>
+                        <input type="date" id="wedding-date" value="2025-06-15" required>
+                    </div>
+                    <p>Time Remaining: <span class="countdown" data-time="3600">60:00</span></p>
+                    <button class="remove-btn">Remove</button>
+                    
+                </div>
+            </div>
+
+            <div class="cart-item" data-event-id="2">
+                <img src="images/r3.jpeg" alt="Event 2">
+                <div class="item-details">
+                    <h2>Corporate Party</h2>
+                    <p>Price Range: ₹75000-87000</p>
+                    <p>Guests: <span class="member-count">150</span></p>
+                    <div class="event-date">
+                        <label for="Corporate-date">Date:</label>
+                        <input type="date" id="wedding-date" value="2025-06-15" required>
+                    </div>
+                    <p>Time Remaining: <span class="countdown" data-time="7200">120:00</span></p>
+                    <button class="remove-btn">Remove</button>
+                    
+                </div>
+            </div>
+
+            <div class="cart-item" data-event-id="3">
+                <img src="images/party2.png" alt="Event 3">
+                <div class="item-details">
+                    <h2>Birthday Party</h2>
+                    <p>Price Range: ₹35000-60000</p>
+                    <p>Guests: <span class="member-count">350</span></p><div class="event-date">
+                        <div class="event-date">
+                            <label for="wedding-date">Date:</label>
+                            <input type="date" id="wedding-date" value="2025-06-15" required>
+                        </div>
+                    <p>Time Remaining: <span class="countdown" data-time="5400">90:00</span></p>
+                    <button class="remove-btn">Remove</button>
+                </div>
+            </div>
+        </div>
+
+        "<cart-summary">
+            <h3>Total: ₹100000.00</h3>
+            <button id="apply-btn">Apply</button>
+            <button id="process-btn">Process</button>
+            <button id="checkout-btn">Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        
+                  
+        // Countdown Timer Functionality
+        document.querySelectorAll('.countdown').forEach(timer => {
+            let timeLeft = parseInt(timer.getAttribute('data-time'));
+
+            const updateTimer = () => {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timer.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+
+                if (timeLeft > 0) {
+                    timeLeft--;
+                } else {
+                    clearInterval(timerInterval);
+                }
+            };
+
+            updateTimer(); // Initial call
+            const timerInterval = setInterval(updateTimer, 1000);
+        });
+        
+
+        // Remove Event from Cart
+        document.querySelectorAll('.remove-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const cartItem = this.closest('.cart-item');
+                cartItem.remove();
+                updateTotal(); // Update total after removal
+            });
+        });
+
+        // Update Total Price (if needed)
+        function updateTotal() {
+            const cartItems = document.querySelectorAll('.cart-item');
+            let total = 0;
+
+            cartItems.forEach(item => {
+                const priceText = item.querySelector('p').textContent; // Price is in the first <p>
+                const price = parseFloat(priceText.replace('Price: ₹', '').replace(',', ''));
+                total += price;
+            });
+
+            document.querySelector('.cart-summary h3').textContent = `Total: ₹${total.toFixed(2)}`;
+        }
+
+        // Button Functionality
+        document.getElementById('apply-btn').addEventListener('click', function() {
+            alert('Discount applied!');
+        });
+
+        document.getElementById('process-btn').addEventListener('click', function() {
+            alert('Processing your order...');
+        });
+
+        document.getElementById('checkout-btn').addEventListener('click', function() {
+            window.location.href = 'checklist.html'; // Link to the checkout page
+        });
+    </script>
+</body>
+</html>

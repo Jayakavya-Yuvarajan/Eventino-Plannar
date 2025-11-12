@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customize Your Event Decor</title>
+    <link rel="stylesheet" href="customizationstyle.css">
+<style>
+body{
+    background-image: url("images/rig.jpg");
+}
+</style>
+</head>
+
+<body>
+    
+    <header>
+        <h1>Customize Your Event Decor</h1>
+        <p>Use the options below to create your personalized event decor style.</p>
+    </header>
+    <label for="theme">Choose a Theme:</label>
+    <select name="optionType" onchange="renderImage()" id="selectOption">
+            <optgroup label="Vintage">
+                <option value="1">Weddings</option>
+                <option value="2">Corporate events</option>
+                <option value="3">Graduation parties</option>
+                <option value="4">Birthdays</option>
+                <option value="5">Get-togethers</option>
+           </optgroup>
+           <optgroup label="Modern">
+                <option value="6">Naming ceremony</option>
+                <option value="7">Engagament cermony</option>
+                <option value="8"></option>
+           </optgroup>
+           <optgroup label="Elagent">
+                <option value="9">Birthdays</option>
+                <option value="10">Others</option>
+           </optgroup>
+        </select><br>
+      <img id="myImg" src="images/img1.png" width="400" height="400">
+
+
+           
+            <!-- Select Decor Elements -->
+            <label>Choose Your Decor Elements:</label>
+            <div>
+                <input type="checkbox" id="flowers" name="elements" value="flowers">
+                <label for="flowers">Flowers</label>
+            </div>
+            <div>
+                <input type="checkbox" id="balloons" name="elements" value="balloons">
+                <label for="balloons">Balloons</label>
+            </div>
+            <div>
+                <input type="checkbox" id="lighting" name="elements" value="lighting">
+                <label for="lighting">Lighting</label>
+            </div>
+            <div>
+                <input type="checkbox" id="candles" name="elements" value="candles">
+                <label for="candles">Candles</label>
+            </div>
+
+            <!-- Submit Button -->
+            <button id="my button" type="submit">See Your Customized Decor</button>
+        </form>
+    </section>
+
+    <section id="result">
+        <h2>Your Customized Event Decor</h2>
+        <div id="decorPreview"></div>
+    </section>
+
+        <h2>Showing image to click here </h2>
+        <button id="my-button">Click here</button>
+
+    <script src="script.js"></script>
+</body>
+
+          
+     
+    
+</html>

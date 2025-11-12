@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Customization</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 100px;
+            padding: 40px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        select, input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .event-preview {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+        }
+
+        .customization-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .next-button {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .next-button:hover {
+            background-color: #3e8e41;
+        }
+    </style>
+</head>
+<body>
+    <style>
+        body{
+            background-image: url("images/rig.jpg");
+        }
+        </style>
+    <div class="container">
+        <h1>Event Customization Corner</h1>
+        <form>
+            <div class="form-group">
+                <label for="select">Select an event type:</label>
+                <select id="select">
+                    <option value="birthday">Birthday</option>
+                    <option value="wedding">Wedding</option>
+                    <option value="corporate">Corporate</option>
+                    <option value="Naming-cermony">Naming-cermony</option>
+                    <option value="Graduations">Graduations</option>
+                    <option value="Ring-cermony">Ring-cermony</option>
+                    <option value="Outdoor">Outdoor</option>
+                    <option value="Get-togethers">Get-togethers</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="catering">Select catering services:</label>
+                <select id="catering">
+                    <option value="basic">Basic (food and drinks)</option>
+                    <option value="premium">Premium (food, drinks, and dessert)</option>
+                    <option value="custom">Custom (choose your own options)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="decor">Select decor options:</label>
+                <select id="decor">
+                    <option value="basic">Basic (tables and chairs)</option>
+                    <option value="premium">Premium (tables, chairs, and centerpieces)</option>
+                    <option value="custom">Custom (choose your own decor)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="checkbox">Add additional services:</label>
+                <input type="checkbox" id="photography"> Photography
+                <input type="checkbox" id="music"> Music
+                <input type="checkbox" id="florist"> Florist
+                <input type="checkbox" id="Gift-Hampers"> Gift-Hampers
+
+            </div>
+            <button type="submit" id="customize-button">Customize</button>
+            <div class="event-preview">
+                <!-- preview will be displayed here -->
+            </div>
+            <button class="next-button" disabled>Next</button>
+        </form>
+    </div>
+<script>
+    // Get the form element
+const form = document.querySelector('form');
+
+// Add an event listener to the form submission
+form.addEventListener('submit', (e) => {
+  // Prevent the default form submission behavior
+  e.preventDefault();
+
+  // Get the selected option values
+  const eventType = document.querySelector('#select').value;
+  const cateringOption = document.querySelector('#catering').value;
+  const decorOption = document.querySelector('#decor').value;
+
+  // Get the checkbox values
+  const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+  const additionalServices = [];
+  checkboxes.forEach((checkbox) => {
+    if (checkbox.checked) {
+      additionalServices.push(checkbox.id);
+    }
+  });
+
+  // Display a message based on the user's selection
+  const eventPreview = document.querySelector('.event-preview');
+  let previewMessage = `You selected ${eventType} with ${cateringOption} catering and ${decorOption} decor.`;
+
+  if (additionalServices.length > 0) {
+    previewMessage += ` You also added the following services: ${additionalServices.join(', ')}.`;
+  }
+
+  eventPreview.innerHTML = previewMessage;
+
+  
+// script.js
+const nextButton = document.querySelector('.next-button');
+
+nextButton.addEventListener('click', () => {
+    // Redirect to the next page
+    window.location.href = "theme.html";
+});
+
+  
+
+  // Add some visual feedback when the user selects or deselects checkboxes
+  checkboxes.forEach((checkbox) => {
+    checkbox.addEventListener('change', () => {
+      if (checkbox.checked) {
+        checkbox.parentNode.style.backgroundColor = '#f0f0f0';
+      } else {
+        checkbox.parentNode.style.backgroundColor = '';
+      }
+    });
+  });
+});
+
+// Add a reset button to clear the form fields and preview message
+const resetButton = document.createElement('button');
+resetButton.textContent = 'Reset';
+resetButton.type = 'button';
+form.appendChild(resetButton);
+
+resetButton.addEventListener('click', () => {
+  form.reset();
+  eventPreview.innerHTML = '';
+  nextButton.disabled = true;
+});
+    </script>
+    </body>
+    </html>

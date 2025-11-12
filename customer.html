@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Type Change and Customization</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        #preview-section {
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            text-align: center;
+            transition: border 0.3s;
+        }
+
+        #customization-options {
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background-color: #fff;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        input[type="color"], input[type="date"], textarea, select {
+            width: 100%;
+            height: 30px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            height: 60px;
+        }
+
+        button[type="button"] {
+            background-color: #4CAF50;
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button[type="button"]:hover {
+            background-color: #3e8e41;
+        }
+
+        img {
+            max-width: 100%;
+            height: 500px;
+            margin: 10px 0;
+        }
+
+        .food-option, .themed-photo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+            padding: 10px;
+            border: 1px solid transparent;
+            border-radius: 5px;
+            transition: background-color 0.3s, border 0.3s;
+        }
+
+        .food-option:hover, .themed-photo:hover {
+            background-color: #f0f0f0;
+        }
+
+        .selected {
+            border: 2px solid #4CAF50;
+        }
+
+        .food-option img, .themed-photo img {
+            width: 80px;
+            height: auto;
+            margin-right: 10px;
+        }
+        button {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            color: #fff;
+            background-color: #007bff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+        .next-button {
+            background-color: #4CAF50;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .next-button:hover {
+            background-color: #3e8e41;
+        }
+    </style>
+</head>
+<body>
+    <section id="preview-section">
+        <h1>Event Preview</h1>
+        <p id="event-description">This is a sample event preview.</p>
+        <p id="event-date">Event Date: <span id="date-display">N/A</span></p>
+        <img id="preview-image-1" src="images/wedding 1.jpeg" alt="Preview Image 1">
+        <img id="preview-image-2" src="images/beach.jpeg.jpg" alt="Preview Image 2">
+    </section>
+    
+    
+
+    <section id="customization-options">
+        <h2>Customization Options</h2>
+        
+        <label for="event-type">Event Type:</label>
+        <select id="event-type">
+            <option value="wedding">Wedding</option>
+            <option value="corporate">Corporate</option>
+            <option value="birthday">Birthday</option>
+            <option value="Naming Cermony">Naming Cermony</option>
+            <option value="Ring Cermony">Ring Cermony</option>
+            <option value="Baby Shower">Baby Shower</option>
+            <option value="Get-together">Get-together</option>
+            <option value="Graduations">Graduations</option>
+
+        </select>
+
+        <label for="event-date-input">Event Date:</label>
+        <input type="date" id="event-date-input">
+
+        <label for="event-description-input">Event Description:</label>
+        <textarea id="event-description-input" placeholder="Enter a brief description of the event..."></textarea>
+
+        <label for="food-options">Food Options:</label>
+        <div id="food-options">
+            <div class="food-option" data-food="South Indian Cusine">
+                <img src="images/south.jpeg" alt="South Indian Cusine">
+                <span>South Indian Cusine</span>
+            </div>
+            <div class="food-option" data-food="North indian Cusine">
+                <img src="images/buffet.jpeg" alt="North indian Cusine">
+                <span>North indian Cusine</span>
+            </div>
+            <div class="food-option" data-food="Chinese Cusine">
+                <img src="images/chinese.jpeg" alt="Chinese Cusine">
+                <span>Chinese Cusine</span>
+            </div>
+            <div class="food-option" data-food="Thai and Japnese Cusine">
+                <img src="images/server.jpeg" alt="Thai and Japnese Cusine">
+                <span>Thai and Japnese Cusine</span>
+            </div>
+        </div>
+
+        <label for="themed-photos">Themed Photography:</label>
+        <div id="themed-photos">
+            <div class="themed-photo" data-theme="Beach">
+                <img src='C:\Users\Administrator\Desktop\EVENTINO.ORG\images\beach.jpeg.jpg' alt="Beach Theme">
+                <span>Beach Theme</span>
+            </div>
+            <div class="themed-photo" data-theme="Garden">
+                <img src='C:\Users\Administrator\Desktop\EVENTINO.ORG\images\garden.jpeg.jpg' alt="Garden Theme">
+                <span>Garden Theme</span>
+            </div>
+            <div class="themed-photo" data-theme="Formal">
+                <img src='C:\Users\Administrator\Desktop\EVENTINO.ORG\images\formal.jpeg.jpg' alt="Formal Theme">
+                <span>Formal Theme</span>
+            </div>
+            <div class="themed-photo" data-theme="Rustic">
+                <img src='C:\Users\Administrator\Desktop\EVENTINO.ORG\images\rustic.jpeg.jpg'alt="Rustic Theme">
+                <span>Rustic Theme</span>
+            </div>
+        </div>
+        
+
+        <button id="reset-button" onclick="resetCustomization()">Reset Customization</button>
+    </section>
+
+    <script>
+        // Event Type Change
+        const eventTypeSelect = document.getElementById('event-type');
+        const previewImage1 = document.getElementById('preview-image-1');
+        const previewImage2 = document.getElementById('preview-image-2');
+        const eventDescriptionInput = document.getElementById('event-description-input');
+        const eventDescriptionDisplay = document.getElementById('event-description');
+        const eventDateInput = document.getElementById('event-date-input');
+        const dateDisplay = document.getElementById('date-display');
+
+        eventTypeSelect.addEventListener('change', function() {
+            const eventType = this.value;
+
+            if (eventType === 'wedding') {
+                previewImage1.src = 'images/wedding 1.jpeg'; 
+                previewImage2.src = 'images/beach.jpeg.jpg'; 
+            } else if (eventType === 'corporate') {
+                previewImage1.src = 'images/Corporate1.jpeg'; 
+                previewImage2.src = 'images/corporate2.jpeg'; 
+            } else if (eventType === 'birthday') {
+                previewImage1.src = 'images/bday1.jpeg'; 
+                previewImage2.src = 'images/bday2.jpeg'; 
+            } else if (eventType === 'Naming Cermony') {
+                previewImage1.src = 'images/naming1.jpeg'; 
+                previewImage2.src = 'images/naming2.jpeg'; 
+            } else if (eventType === 'Ring Cermony') {
+                previewImage1.src = 'images/ring_1.jpeg'; 
+                previewImage2.src = 'images/n2.jpg'; 
+            } else if (eventType === 'Baby Shower') {
+                previewImage1.src = 'images/baby shower 1.jpg'; 
+                previewImage2.src = 'images/babyshower2.png';  
+            } else if (eventType === 'Get Together') {
+                previewImage1.src = 'images/get1.jpeg'; 
+                previewImage2.src = 'images/get2.jpeg'; 
+            } else if (eventType === 'Graduations') {
+                previewImage1.src = 'images/graduation1.jpeg'; 
+                previewImage2.src = 'images/graduation2.jpeg'; 
+            } 
+
+        });
+
+        // Update event description
+        eventDescriptionInput.addEventListener('input', function() {
+            eventDescriptionDisplay.textContent = this.value || "This is a sample event preview.";
+        });
+
+        // Update event date
+        eventDateInput.addEventListener('input', function() {
+            dateDisplay.textContent = this.value ? new Date(this.value).toLocaleDateString() : "N/A";
+        });
+
+        // Food Options Click Event
+        const foodOptions = document.querySelectorAll('.food-option');
+        foodOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                foodOptions.forEach(opt => opt.classList.remove('selected')); // Deselect all
+                this.classList.add('selected'); // Select the clicked option
+                console.log(`Selected Food: ${this.dataset.food}`); // Log selected food
+            });
+        });
+
+        // Themed Photography Click Event
+        const themedPhotos = document.querySelectorAll('.themed-photo');
+        themedPhotos.forEach(photo => {
+            photo.addEventListener('click', function() {
+                themedPhotos.forEach(p => p.classList.remove('selected')); // Deselect all
+                this.classList.add('selected'); // Select the clicked option
+                console.log(`Selected Theme: ${this.dataset.theme}`); // Log selected theme
+            });
+        });
+
+        // Reset Customization Function
+        function resetCustomization() {
+            // Reset event type
+            eventTypeSelect.value = 'wedding'; // Default event type
+            eventTypeSelect.dispatchEvent(new Event('change')); // Trigger change event
+
+            // Reset event date
+            eventDateInput.value = '';
+            dateDisplay.textContent = "N/A";
+
+            // Reset event description
+            eventDescriptionInput.value = '';
+            eventDescriptionDisplay.textContent = "This is a sample event preview.";
+
+            // Deselect food options
+            foodOptions.forEach(opt => opt.classList.remove('selected'));
+
+            // Deselect themed photography options
+            themedPhotos.forEach(photo => photo.classList.remove('selected'));
+        }
+
+        // Initialize with default values
+        resetCustomization();
+    </script>
+    <button class="next-button" id="nextBtn">Next</button>
+
+    <script>
+        // JavaScript to navigate to the next page when the button is clicked
+        document.getElementById('nextBtn').addEventListener('click', function() {
+            window.location.href = "themes.html.html"; // Change "page2.html" to the actual next page URL
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Using display property</title>
+  
+</head>
+
+<body>
+    <h1>GeeksforGeeks</h1>
+    <h3>Using display property</h3>
+    <button onclick="popupFn()">
+        Open Popup
+    </button>
+    <div id="overlay"></div>
+    <div id="popupDialog">
+        <p>Welcome to GeeksforGeeks</p>
+        <button onclick="closeFn()">
+            Close
+        </button>
+    </div>
+    <script>
+        function popupFn() {
+            document.getElementById(
+                "overlay"
+            ).style.display = "block";
+            document.getElementById(
+                "popupDialog"
+            ).style.display = "block";
+        }
+        function closeFn() {
+            document.getElementById(
+                "overlay"
+            ).style.display = "none";
+            document.getElementById(
+                "popupDialog"
+            ).style.display = "none";
+        }
+    </script>
+</body>
+
+</html>

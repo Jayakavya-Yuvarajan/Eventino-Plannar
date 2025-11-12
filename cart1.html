@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Cart</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .event-cart {
+            width: 750px;
+            margin: 80px auto;
+            background: #FFFFFF;
+            box-shadow: 1px 2px 3px rgba(0, 0, 0, 0.1);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .title {
+            height: 60px;
+            border-bottom: 1px solid #E1E8EE;
+            padding: 20px 30px;
+            color: #5E6977;
+            font-size: 24px;
+            font-weight: 500;
+        }
+
+        .event-item {
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #E1E8EE;
+        }
+
+        .event-image {
+            margin-right: 20px;
+        }
+
+        .event-image img {
+            width: 100px; /* Adjust size as needed */
+            height: auto;
+            border-radius: 5px;
+        }
+
+        .event-details {
+            flex: 1;
+        }
+
+        .event-date {
+            display: flex;
+            align-items: center;
+        }
+
+        .event-date label {
+            margin-right: 10px;
+        }
+
+        .event-date input[type="date"] {
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        .guest-count {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .guest-count label {
+            margin-right: 10px;
+        }
+
+        .guest-count input {
+            width: 50px;
+            padding: 5px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            margin-right: 20px;
+        }
+
+        .quantity button {
+            cursor: pointer;
+        }
+
+        .total-price {
+            font-weight: bold;
+            margin-right: 20px;
+        }
+
+        .remove-btn {
+            background-color: #FF4C4C;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .checkout {
+            padding: 20px;
+            text-align: right;
+        }
+
+        .checkout button {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .discount-code {
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #E1E8EE;
+        }
+
+        .discount-code input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            width: 200px;
+        }
+
+        .apply-discount {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .event-cart {
+                width: 90%;
+                margin: 40px auto;
+            }
+
+            .event-item {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 20px;
+            }
+
+            .event-image img {
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+            }
+
+            .quantity {
+                margin-right: 0;
+                margin-top: 10px;
+            }
+
+            .total-price {
+                margin-right: 0;
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="event-cart">
+        <div class="title">Your Event Cart</div>
+
+        <div class="event-item" data-price="5000">
+            <div class="event-image">
+                <img src="wedding-package.jpg" alt="Wedding Package" />
+            </div>
+            <div class="event-details">
+                <h3>Wedding Package</h3>
+                <div class="event-date">
+                    <label for="wedding-date">Date:</label>
+                    <input type="date" id="wedding-date" value="2025-06-15" required>
+                </div>
+                <div class="guest-count">
+                    <label for="wedding-guests">Guests:</label>
+                    <input type="number" id="wedding-guests" value="150" min="1" required>
+                </div>
+            </div>
+            <div class="quantity">
+                <button class="decrease">-</button>
+                <span class="amount">1</span>
+                <button class="increase">+</button>
+            </div>
+            <div class="total-price">$5,000.00</div>
+            <button class="remove-btn">Remove</button>
+        </div>
+
+        <div class="event-item" data-price="500">
+            <div class="event-image">
+                <img src="birthday-party.jpg" alt="Birthday Party" />
+            </div>
+            <div class="event-details">
+                <h3>Birthday Party</h3>
+                <div class="event-date">
+                    <label for="birthday-date">Date:</label>
+                    <input type="date" id="birthday-date" value="2025-07-20" required>
+                </div>
+                <div class="guest-count">
+                    <label for="birthday-guests">Guests:</label>
+                    <input type="number" id="birthday-guests" value="50" min="1" required>
+                </div>
+            </div>
+            <div class="quantity">
+                <button class="decrease">-</button>
+                <span class="amount">1</span>
+                <button class="increase">+</button>
+            </div>
+            <div class="total-price">$500.00</div>
+            <button class="remove-btn">Remove</button>
+        </div>
+
+        <div class="discount-code">
+            <input type="text" id="discount" placeholder="Enter discount code">
+            <button class="apply-discount">Apply</button>
+        </div>
+
+        <div class="checkout">
+            <button id="checkout-btn">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const eventItems = document.querySelectorAll('.event-item');
+
+            eventItems.forEach(item => {
+                const decreaseButton = item.querySelector('.decrease');
+                const increaseButton = item.querySelector('.increase');
+                const amountSpan = item.querySelector('.amount');
+                const totalPriceDiv = item.querySelector('.total-price');
+                const removeButton = item.querySelector('.remove-btn');
+                const pricePerUnit = parseFloat(item.getAttribute('data-price'));
+                const dateInput = item.querySelector('input[type="date"]');
+                const guestInput = item.querySelector('input[type="number"]');
+
+                // Update total price
+                const updateTotalPrice = () => {
+                    const quantity = parseInt(amountSpan.textContent);
+                    const guests = parseInt(guestInput.value);
+                    totalPriceDiv.textContent = $`{(pricePerUnit * quantity).toFixed(2)`};
+                });
+
+                // Decrease quantity
+                decreaseButton.addEventListener('click', () => {
+                    let quantity = parseInt(amountSpan.textContent);
+                    if (quantity > 1) {
+                        quantity--;
+                        amountSpan.textContent = quantity;
+                        updateTotalPrice();
+                    }
+                });
+
+                // Increase quantity
+                increaseButton.addEventListener('click', () => {
+                    let quantity = parseInt(amountSpan.textContent);
+                    quantity++;
+                    amountSpan.textContent = quantity;
+                    updateTotalPrice();
+                });
+
+                // Remove item
+                removeButton.addEventListener('click', () => {
+                    item.remove();
+                });
+
+                // Update event date
+                dateInput.addEventListener('change', () => {
+                    const selectedDate = new Date(dateInput.value);
+                    const formattedDate = selectedDate.toLocaleDateString('en-US', {
+                        month: 'long',
+                        day: 'numeric',
+                        year: 'numeric'
+                    });
+                    item.querySelector('.event-date').textContent = `Date: ${formattedDate}`;
+                });
+
+                // Update guest count
+                guestInput.addEventListener('input', updateTotalPrice);
+            });
+
+            // Apply discount functionality
+            document.querySelector('.apply-discount').addEventListener('click', () => {
+                const discountCode = document.getElementById('discount').value;
+                if (discountCode === 'SAVE10') {
+                    alert('Discount applied: 10% off!');
+                    // Apply discount logic here
+                } else {
+                    alert('Invalid discount code.');
+                }
+            });
+
+            // Checkout button functionality
+            document.getElementById('checkout-btn').addEventListener('click', () => {
+                alert('Proceeding to checkout!');
+            });
+        ;
+    </script>
+</body>
+</html>

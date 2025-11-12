@@ -1,0 +1,43 @@
+<select name="themes" id="theme-Selector">
+    <option disabled selected value="default">Choose a theme</option>
+    <optgroup label="Vintage">
+         <option value="1">Toyota Fortuner</option>
+         <option value="2">Toyota Rush</option>
+         <option value="3">Nissan Terra</option>
+         <option value="4">Mitsubishi Montero Sport</option>
+         <option value="5">KIA Stonic</option>
+    </optgroup>
+    <optgroup label="COUPE">
+         <option value="6">Ford Mustang</option>
+         <option value="7">Nissan GT-R</option>
+         <option value="8">Lamborghini Aventador</option>
+    </optgroup>
+    <optgroup label="HATCHBACK">
+         <option value="9">Toyota Wigo</option>
+         <option value="10">Honda Brio</option>
+    </optgroup>
+</select>
+<input type="submit" onclick="updateCarImage()">
+<div id="carsId" class="imageContainer">
+    <img id="carImage" src="images/camping-5.jpg">
+</div>
+<script>
+const carImages = {
+   "1": "\images\tent.jpg", // toyota furtuner
+   "2": "https://imgcdn.zigwheels.ph/medium/gallery/exterior/30/668/toyota-rush-31398.jpg", // toyota rush
+   "3": "https://imgcdn.zigwheels.ph/medium/gallery/exterior/25/2888/nissan-terra-2021-50929.jpg", // nissan terra
+   "4": "https://imgcdn.zigwheels.ph/medium/gallery/exterior/24/1643/mitsubishi-montero-sport-67797.jpg", // mitsubishi
+   "5": "https://imgcdn.zigwheels.ph/medium/gallery/exterior/17/2677/kia-stonic-97542.jpg", // kia stonic
+   "6": "https://imgcdn.zigwheels.ph/medium/gallery/exterior/7/1886/ford-mustang-45686.jpg", // ford mustang
+   "7": "https://imgcdn.zigwheels.ph/medium/gallery/exterior/25/572/nissan-gt-r-69452.jpg", // nissan gt-r
+   "8": "https://imgcdn.zigwheels.ph/medium/gallery/exterior/51/2018/lamborghini-aventador-70102.jpg", // lamborghini aventador
+   "9": "https://imgcdn.zigwheels.ph/medium/gallery/exterior/30/1851/toyota-wigo-51298.jpg", // toyota wigo
+   "10": "https://imgcdn.zigwheels.ph/medium/gallery/exterior/11/2012/honda-brio-2019-30836.jpg" // honda brio
+};
+
+function updateCarImage() {
+   var image = document.getElementById("my-Image");
+
+   image.src = carImages[document.getElementById("theme-Selector").value];
+}
+</script>

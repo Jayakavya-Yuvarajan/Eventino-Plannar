@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Checkout Form</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/@zxing/library@latest"></script>
+</head>
+<body>
+  <style>
+    /* General styling */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.checkout-container {
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    width: 400px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+    display: block;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #218838;
+}
+
+#payment-scanner-container {
+    display: none;
+    margin-top: 15px;
+}
+
+#payment-scanner {
+    width: 100%;
+    height: auto;
+}
+
+.checkout-btn {
+    margin-top: 20px;
+}
+
+#payment-success {
+    text-align: center;
+    margin-top: 20px;
+    color: #28a745;
+}
+
+  </style>
+
+    <div class="checkout-container">
+        <h1>Event Checkout</h1>
+
+        <form class="checkout-form" action="/submit-payment" method="post">
+            <div class="form-group">
+                <label for="name">Full Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="event">Event:</label>
+                <select id="event" name="event" required>
+                    <option value="wedding-package">wedding-package</option>
+                    <option value="Corporate">Corporate</option>
+                    <option value="Birthdays">Birthdays</option>
+                    <option value="Naming-cermony"> Naming-cermony</option>
+                    <option value="Ring-cermony">Ring-cermony</option>
+                    <option value="Get-togethers">Get-togethers</option>
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="quantity">Number of Guests:</label>
+                <input type="number" id="quantity" name="quantity" min="1" value="1" required>
+            </div>
+
+            <div class="form-group">
+                <label for="payment-code">Payment QR Code:</label>
+                <input type="text" id="payment-code" name="payment_code" readonly>
+                <button type="button" id="payment-scan-btn">Scan Payment Code</button>
+            </div>
+
+            <div id="payment-scanner-container">
+                <video id="payment-scanner"></video>
+            </div>
+
+            <button type="submit" class="checkout-btn">Complete Payment</button>
+        </form>
+
+        <div id="payment-success" style="display:none;">
+            <h2>Payment Successful!</h2>
+            <p>Thank you for your payment.</p>
+        </div>
+    </div>
+
+    <script>
+      // Initialize payment scanner on button click
+const paymentScanButton = document.getElementById('payment-scan-btn');
+const paymentScannerContainer = document.getElementById('payment-scanner-container');
+const paymentVideo = document.getElementById('payment-scanner');
+const paymentForm = document.querySelector('.checkout-form');
+
+paymentScanButton.addEventListener('click', function() {
+    paymentScannerContainer.style.display = 'block';
+
+    const codeReader = new ZXing.BrowserQRCodeReader();
+    codeReader.decodeFromVideoDevice(null, paymentVideo, (result, error) => {
+        if (result) {
+            // Hide scanner after scanning
+            paymentScannerContainer.style.display = 'none';
+
+            // Display the scanned payment code in the input field
+            document.getElementById('payment-code').value = result.text;
+
+            // Optionally: You can handle the payment link here
+            console.log('Scanned QR Code:', result.text);
+
+            codeReader.reset(); // Reset scanner after reading
+        }
+
+        if (error && !(error instanceof ZXing.NotFoundException)) {
+            console.error(error);
+        }
+    });
+    // Simulate a payment success on form submission
+const paymentForm = document.querySelector('.checkout-form');
+const successMessage = document.getElementById('payment-success');
+
+paymentForm.addEventListener('submit', function(e) {
+    e.preventDefault();  // Prevent the default form submission
+
+    // Here you would usually make a request to the backend to process the payment
+    // For demonstration, we assume the payment is successful
+
+    // Hide the form after submission
+    paymentForm.style.display = 'none';
+
+    // Show the payment success message
+    successMessage.style.display = 'block';
+
+    // Optionally redirect after a few seconds
+    setTimeout(function() {
+        window.location.href = 'index.html';  // Update this path if necessary
+    }, 5000);  // 5 seconds delay before redirection
+});
+});
+    </script>
+</body>
+</html>
